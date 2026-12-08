@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#46392c"><title>ÍNTEGRO · Competencia</title>
+<style>
+:root{--brown:#604a32;--gold:#e8bd4d;--beige:#bda477;--ink:#302e29;--paper:#f7f5ef;--line:#e8e1d5;--muted:#81796d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,Arial,sans-serif}button,input,select{font:inherit}button{border:0;border-radius:11px;padding:11px 14px;font-weight:700;cursor:pointer}.top{background:linear-gradient(115deg,#332d25,#604a32);color:white;padding:18px clamp(14px,4vw,38px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.brand h1{margin:0;font-size:25px;letter-spacing:.05em}.brand p{margin:3px 0 0;color:#e7d9bd;font-size:11px;letter-spacing:.12em}.top button{background:#fff;color:#46392c}.wrap{max-width:1100px;margin:auto;padding:22px 14px 45px}.hero{margin-bottom:18px}.eyebrow{font-size:11px;font-weight:900;letter-spacing:.15em;color:var(--brown)}h2{font-size:clamp(25px,4vw,36px);margin:5px 0}.sub,.muted{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}.stat,.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px}.stat b{display:block;font-size:24px}.stat span{font-size:12px;color:var(--muted)}.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 14px}.tab{white-space:nowrap;background:#ece7dc;color:#5d5346}.tab.active,.primary{background:var(--brown);color:white}.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.card h3{margin:0 0 12px}.rank,.entry,.item{padding:12px 2px;border-bottom:1px solid #f0ece5;display:flex;justify-content:space-between;gap:10px;align-items:center}.rank:last-child,.entry:last-child,.item:last-child{border:0}.pts{font-size:20px;font-weight:900}.swatch{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}.pill{background:#f3eee3;color:var(--brown);padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800}label{display:block;font-size:12px;font-weight:800;color:#6c6256;margin:10px 0 5px}input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.secondary{background:#eee8dc;color:var(--brown)}.danger{background:#f8e9e6;color:#a84e43}.full{width:100%;margin-top:12px}.hidden{display:none!important}.notice{background:#fbf4df;border:1px solid #f0dfae;color:#6b5423;border-radius:12px;padding:11px;font-size:12px;margin:12px 0}.modal{max-width:420px;margin:10vh auto;background:white;padding:22px;border-radius:18px}.shade{position:fixed;inset:0;background:#17130fc2;padding:14px;z-index:5}.status{font-size:12px;color:#f7d979}.empty{padding:14px 0;color:var(--muted);font-size:13px}.actions{display:flex;gap:6px;flex-wrap:wrap}.footer{text-align:center;color:#9a9184;font-size:11px;margin-top:25px}@media(max-width:720px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}.brand h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><div><h1 id="brandName">ÍNTEGRO</h1><p>TODO POR JESÚS · COMPETENCIA</p></div></div><div class="actions"><span id="sessionLabel" class="status">Tablero público</span><button id="loginOpen">Ingresar</button><button id="logout" class="hidden">Salir</button></div></header>
+<main class="wrap">
+ <div class="hero"><div class="eyebrow">CAMPAMENTO · TABLERO GENERAL</div><h2>Clasificación general</h2><p class="sub">Cada punto cuenta. Cada equipo deja su huella.</p></div>
+ <div class="stats"><div class="stat"><b id="teamCount">0</b><span>Equipos</span></div><div class="stat"><b id="activityCount">0</b><span>Actividades</span></div><div class="stat"><b id="scoreCount">0</b><span>Registros</span></div></div>
+ <nav class="tabs"><button class="tab active" data-tab="board">🏆 Posiciones</button><button class="tab" data-tab="judge">✍️ Puntuaciones</button><button class="tab" data-tab="manage">🛠 Equipos y actividades</button><button class="tab" data-tab="history">🧾 Historial</button></nav>
+ <section id="board" class="panel"><div class="grid"><div class="card"><h3>🏆 Tabla de posiciones</h3><div id="ranking" class="empty">Conectando…</div></div><div class="card"><h3>📋 Actividades</h3><div id="activityList" class="empty">Cargando…</div><div class="notice">Tablero de consulta. Los cambios se actualizan automáticamente cuando se registran puntuaciones.</div></div></div></section>
+ <section id="judge" class="panel hidden"><div class="grid"><div class="card"><h3>Registrar puntuación</h3><div id="judgeLock" class="notice">Ingresá con la cuenta de jueces o administradora para registrar resultados.</div><div id="scoreForm" class="hidden"><label>Nombre del juez</label><input id="judgeName" placeholder="Nombre de quien registra"><label>Actividad</label><select id="activitySelect"></select><label>Equipo evaluado</label><select id="teamSelect"></select><label>Puntos otorgados</label><input id="scoreValue" type="number" min="0" step="1" placeholder="Ej. 10"><label>Observación (opcional)</label><input id="scoreNote" placeholder="Comentario"><button id="saveScore" class="primary full">Guardar puntuación</button></div></div><div class="card"><h3>Últimos registros</h3><div id="recentScores" class="empty">Sin registros.</div></div></div></section>
+ <section id="manage" class="panel hidden"><div class="grid"><div class="card"><h3>Equipos</h3><div id="teamAdmin"></div><label>Nombre del equipo</label><input id="newTeam" placeholder="Ej. Equipo Azul"><label>Color</label><input id="newColor" type="color" value="#604a32"><button id="addTeam" class="primary full">Agregar equipo</button></div><div class="card"><h3>Actividades</h3><div id="activityAdmin"></div><label>Nombre de actividad</label><input id="newActivity" placeholder="Ej. Rally"><label>Juez responsable (referencia)</label><input id="newJudge" placeholder="Ej. Ana"><button id="addActivity" class="primary full">Agregar actividad</button></div></div><div class="notice">Solo jueces y administradora pueden modificar estos datos. La cuenta de jueces es compartida; el nombre escrito en cada registro es una referencia, no una verificación individual.</div></section>
+ <section id="history" class="panel hidden"><div class="card"><h3>Historial de puntuaciones</h3><div id="historyList" class="empty">Sin registros.</div></div></section>
+ <div class="footer">ÍNTEGRO · TODO POR JESÚS</div>
+</main>
+<div id="loginModal" class="shade hidden"><div class="modal"><h3>Ingresar a ÍNTEGRO</h3><p class="muted">Usá el correo y la contraseña creados en Firebase Authentication.</p><label>Correo electrónico</label><input id="email" type="email" autocomplete="username"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password"><button id="loginBtn" class="primary full">Ingresar</button><button id="loginClose" class="secondary full">Cancelar</button><p id="loginError" class="muted"></p></div></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+ apiKey: "AIzaSyCoy9RlkTmvvuS-jRP8AT_dhvJDxMbwNzI",
+ authDomain: "integro-campamento.firebaseapp.com",
+ projectId: "integro-campamento",
+ storageBucket: "integro-campamento.firebasestorage.app",
+ messagingSenderId: "484320537520",
+ appId: "1:484320537520:web:7b6397311888afa27c0475",
+ measurementId: "G-8KDJ74QVDL"
+};
+const ADMIN_UID="PETH2RRuPnXQIXIEqsJIoaMTg4D3";
+const JUDGE_UID="h66lwXPFWyWm3eiEv0Z9QOhufHz2";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+let role="public",teams=[],activities=[],scores=[],user=null,unsubs=[];
+const canEdit=()=>role==="admin"||role==="judge";
+const safe=(s)=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function msg(id,t){$(id).textContent=t}
+function startFeeds(){
+ unsubs.forEach(f=>f());unsubs=[];
+ for(const [name,setter] of [["teams",v=>teams=v],["activities",v=>activities=v],["scores",v=>scores=v]]){
+  unsubs.push(onSnapshot(collection(db,name),snap=>{setter(snap.docs.map(d=>({id:d.id,...d.data()})));render()},err=>{console.error(err);msg("ranking","No se pudieron leer los datos. Revisá las reglas de Firestore.")}));
+ }
+}
+function render(){
+ $("teamCount").textContent=teams.length;$("activityCount").textContent=activities.length;$("scoreCount").textContent=scores.length;
+ const totals=teams.map(t=>({...t,total:scores.filter(s=>s.teamId===t.id).reduce((n,s)=>n+Number(s.points||0),0)})).sort((a,b)=>b.total-a.total);
+ $("ranking").innerHTML=totals.length?totals.map((t,i)=>`<div class="rank"><div>${["🥇","🥈","🥉"][i]||`${i+1}.`}</div><div style="flex:1"><b><i class="swatch" style="background:${safe(t.color||"#604a32")}"></i>${safe(t.name)}</b></div><div class="pts">${t.total}</div></div>`).join(""):'<p class="empty">Todavía no hay equipos. Un juez o administrador puede agregarlos.</p>';
+ $("activityList").innerHTML=activities.length?activities.map(a=>`<div class="item"><b>${safe(a.name)}</b><span class="pill">${safe(a.judge||"Sin asignar")}</span></div>`).join(""):'<p class="empty">Todavía no hay actividades.</p>';
+ const opts=(arr)=>arr.map(x=>`<option value="${safe(x.id)}">${safe(x.name)}</option>`).join("");
+ $("teamSelect").innerHTML=opts(teams);$("activitySelect").innerHTML=opts(activities);
+ const recent=[...scores].sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+ const line=s=>`<div class="entry"><div><b>${safe(s.teamName||"Equipo")}</b> +${Number(s.points||0)}<div class="muted">${safe(s.activityName||"Actividad")} · ${safe(s.judge||"Juez")}</div></div>${canEdit()?`<div class="actions"><button class="secondary" data-edit="${safe(s.id)}">Corregir</button><button class="danger" data-del="${safe(s.id)}">Eliminar</button></div>`:""}</div>`;
+ $("recentScores").innerHTML=recent.slice(0,6).map(line).join("")||'<p class="empty">Sin registros todavía.</p>';
+ $("historyList").innerHTML=recent.map(line).join("")||'<p class="empty">Sin registros todavía.</p>';
+ $("teamAdmin").innerHTML=teams.map(t=>`<div class="item"><span><i class="swatch" style="background:${safe(t.color||"#604a32")}"></i>${safe(t.name)}</span><button class="danger" data-teamdel="${safe(t.id)}">Eliminar</button></div>`).join("");
+ $("activityAdmin").innerHTML=activities.map(a=>`<div class="item"><span><b>${safe(a.name)}</b><div class="muted">${safe(a.judge||"")}</div></span><button class="danger" data-actdel="${safe(a.id)}">Eliminar</button></div>`).join("");
+ document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=async()=>{const s=scores.find(x=>x.id===b.dataset.edit);const v=prompt("Nueva puntuación:",s.points);if(v===null)return;const n=Number(v);if(!Number.isFinite(n)||n<0)return alert("Ingresá un número válido.");await updateDoc(doc(db,"scores",s.id),{points:n,correctedBy:user.uid,correctedAt:serverTimestamp()})});
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(confirm("¿Eliminar este registro?"))await deleteDoc(doc(db,"scores",b.dataset.del))});
+ document.querySelectorAll("[data-teamdel]").forEach(b=>b.onclick=async()=>{if(confirm("¿Eliminar este equipo?"))await deleteDoc(doc(db,"teams",b.dataset.teamdel))});
+ document.querySelectorAll("[data-actdel]").forEach(b=>b.onclick=async()=>{if(confirm("¿Eliminar esta actividad?"))await deleteDoc(doc(db,"activities",b.dataset.actdel))});
+}
+function setRole(u){user=u;role=!u?"public":u.uid===ADMIN_UID?"admin":u.uid===JUDGE_UID?"judge":"staff";
+ $("sessionLabel").textContent=role==="admin"?"Administradora":role==="judge"?"Jueces":role==="staff"?"Staff · solo lectura":"Tablero público";
+ $("loginOpen").classList.toggle("hidden",!!u);$("logout").classList.toggle("hidden",!u);
+ $("judgeLock").classList.toggle("hidden",canEdit());$("scoreForm").classList.toggle("hidden",!canEdit());
+ document.querySelector('[data-tab="judge"]').classList.toggle("hidden",!canEdit());
+ document.querySelector('[data-tab="manage"]').classList.toggle("hidden",!canEdit());
+ render();
+}
+onAuthStateChanged(auth,u=>{setRole(u);if(!unsubs.length)startFeeds()});
+$("loginOpen").onclick=()=>$("loginModal").classList.remove("hidden");
+$("loginClose").onclick=()=>$("loginModal").classList.add("hidden");
+$("loginBtn").onclick=async()=>{msg("loginError","");try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);$("loginModal").classList.add("hidden");$("password").value=""}catch(e){msg("loginError","No se pudo ingresar. Revisá el correo y la contraseña.")}};
+$("logout").onclick=()=>signOut(auth);
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{if(b.classList.contains("hidden"))return;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab))});
+$("saveScore").onclick=async()=>{const activity=activities.find(a=>a.id===$("activitySelect").value),team=teams.find(t=>t.id===$("teamSelect").value),points=Number($("scoreValue").value),judge=$("judgeName").value.trim();if(!activity||!team||!judge||!Number.isFinite(points)||points<0)return alert("Completá juez, actividad, equipo y puntos.");try{await addDoc(collection(db,"scores"),{judge,activityId:activity.id,activityName:activity.name,teamId:team.id,teamName:team.name,points,note:$("scoreNote").value.trim(),createdAt:serverTimestamp(),createdBy:user.uid});$("scoreValue").value="";$("scoreNote").value="";alert("Puntuación guardada.")}catch(e){alert("No se pudo guardar. Revisá las reglas de Firestore.")}};
+$("addTeam").onclick=async()=>{const name=$("newTeam").value.trim();if(!name)return alert("Escribí el nombre del equipo.");try{await addDoc(collection(db,"teams"),{name,color:$("newColor").value,createdAt:serverTimestamp()});$("newTeam").value=""}catch(e){alert("No se pudo agregar el equipo. Revisá las reglas.")}};
+$("addActivity").onclick=async()=>{const name=$("newActivity").value.trim();if(!name)return alert("Escribí el nombre de la actividad.");try{await addDoc(collection(db,"activities"),{name,judge:$("newJudge").value.trim()||"Sin asignar",createdAt:serverTimestamp()});$("newActivity").value="";$("newJudge").value=""}catch(e){alert("No se pudo agregar la actividad. Revisá las reglas.")}};
+</script>
+</body></html>
